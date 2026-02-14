@@ -1,171 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Happy Birthday Mona 💖</title>
   <style>
     :root{
-      --bg1:#ffdde8;
-      --bg2:#ffd1f2;
+      --bg1:#fff0f6;
+      --bg2:#ffe4ee;
       --card:#ffffffcc;
-      --text:#2b2b2b;
-      --accent:#ff4d88;
+      --text:#2b1b24;
+      --accent:#ff3d7f;
+      --accent2:#ff7aa8;
+      --shadow: 0 18px 55px rgba(0,0,0,.12);
+      --radius: 22px;
     }
 
     *{ box-sizing:border-box; }
     body{
       margin:0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
       min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 15%, var(--bg2), transparent 70%),
+                  radial-gradient(900px 700px at 80% 85%, #ffd1e3, transparent 65%),
+                  linear-gradient(135deg, var(--bg1), #ffffff);
       display:flex;
       align-items:center;
       justify-content:center;
-      color:var(--text);
+      padding:22px;
       overflow:hidden;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
     }
 
-    /* floating hearts background */
+    /* Floating hearts background */
     .hearts{
       position:fixed;
       inset:0;
       pointer-events:none;
+      opacity:.55;
       overflow:hidden;
       z-index:0;
     }
     .heart{
       position:absolute;
-      bottom:-60px;
-      width:18px;
-      height:18px;
+      width:16px;
+      height:16px;
       transform: rotate(45deg);
-      background: rgba(255, 77, 136, 0.25);
+      background: rgba(255, 61, 127, .35);
+      border-radius: 3px;
+      filter: blur(.1px);
       animation: floatUp linear infinite;
-      filter: blur(0.2px);
     }
     .heart::before,
     .heart::after{
       content:"";
       position:absolute;
-      width:18px;
-      height:18px;
-      border-radius:50%;
+      width:16px;
+      height:16px;
       background: inherit;
+      border-radius:50%;
     }
-    .heart::before{ left:-9px; top:0; }
-    .heart::after{ left:0; top:-9px; }
+    .heart::before{ left:-8px; top:0; }
+    .heart::after{ left:0; top:-8px; }
 
     @keyframes floatUp{
-      from { transform: translateY(0) rotate(45deg); opacity: 0.0; }
-      10% { opacity: 1; }
-      to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+      from{ transform: translateY(110vh) rotate(45deg) scale(var(--s)); opacity:0; }
+      10%{ opacity:.9; }
+      to{ transform: translateY(-20vh) rotate(45deg) scale(var(--s)); opacity:0; }
     }
 
     .wrap{
-      width:min(520px, 92vw);
-      padding:18px;
+      width:min(560px, 100%);
       position:relative;
       z-index:1;
     }
 
     .card{
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.55);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.7);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
     }
 
-    h1{
-      margin: 0 0 10px 0;
-      font-size: 1.35rem;
-      line-height: 1.35;
+    .title{
+      margin:0 0 10px 0;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0 0 18px 0;
+      opacity:.85;
+      font-size: 15px;
     }
 
-    .sub{
-      margin: 0 0 14px 0;
-      opacity: 0.85;
-      font-size: 0.98rem;
-    }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; }
 
-    .row{
-      display:flex;
-      gap:10px;
-      margin-top: 12px;
-    }
-
-    input{
-      flex:1;
-      padding: 12px 14px;
+    input[type="text"]{
+      width:100%;
+      padding:14px 14px;
+      font-size:16px;
       border-radius: 14px;
-      border: 1px solid rgba(0,0,0,0.12);
+      border:1px solid rgba(0,0,0,.12);
       outline:none;
-      font-size: 1rem;
-      background: rgba(255,255,255,0.85);
+      background:#fff;
     }
-    input:focus{
-      border-color: rgba(255,77,136,0.7);
-      box-shadow: 0 0 0 4px rgba(255,77,136,0.16);
+    input[type="text"]:focus{
+      border-color: rgba(255,61,127,.7);
+      box-shadow: 0 0 0 4px rgba(255,61,127,.12);
     }
 
-    button{
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: none;
-      background: var(--accent);
-      color:white;
-      font-weight: 700;
+    .btn{
+      appearance:none;
+      border:none;
       cursor:pointer;
-      font-size: 1rem;
-      box-shadow: 0 10px 22px rgba(255,77,136,0.25);
-      transition: transform .08s ease;
-      white-space:nowrap;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      font-weight:700;
+      font-size:16px;
+      box-shadow: 0 10px 25px rgba(255, 61, 127, .25);
+      transition: transform .08s ease, filter .2s ease;
     }
-    button:active{ transform: scale(0.98); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.secondary{
+      background: rgba(255, 61, 127, .10);
+      color: var(--accent);
+      box-shadow:none;
+      border:1px solid rgba(255, 61, 127, .25);
+      font-weight:700;
+    }
 
     .hint{
-      margin-top: 10px;
-      font-size: 0.92rem;
-      opacity: 0.85;
+      margin-top:10px;
+      font-size:14px;
+      color: rgba(43,27,36,.8);
+      min-height: 20px;
     }
+    .hint.err{ color:#b3003b; }
+    .hint.ok{ color:#0a7a2f; }
 
-    .error{
-      margin-top: 10px;
-      color:#b00020;
-      font-weight:600;
-      display:none;
-    }
-
-    .page{ display:none; }
+    .page{ display:none; animation: pop .25s ease; }
     .page.active{ display:block; }
 
-    .big-message{
-      text-align:center;
-      padding: 10px 8px;
+    @keyframes pop{
+      from{ transform: translateY(6px); opacity:0; }
+      to{ transform: translateY(0); opacity:1; }
     }
-    .big-message .title{
-      font-size: 1.35rem;
-      font-weight: 800;
+
+    /* Choices */
+    .choices{
+      display:grid;
+      gap:10px;
+      margin: 10px 0 14px 0;
+    }
+    .choice{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.85);
+      cursor:pointer;
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .choice:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,61,127,.35);
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+    }
+    .choice input{ accent-color: var(--accent); }
+
+    /* Final page hearts stronger */
+    .final{
+      position:relative;
+      overflow:hidden;
+    }
+    .final::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255,61,127,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 65% 15%, rgba(255,61,127,.14) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 55%, rgba(255,61,127,.16) 0 2px, transparent 3px),
+        radial-gradient(circle at 25% 75%, rgba(255,61,127,.13) 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 50%, rgba(255,61,127,.10) 0 2px, transparent 3px);
+      background-size: 60px 60px;
+      transform: rotate(8deg);
+      opacity:.75;
+      pointer-events:none;
+    }
+    .final .content{ position:relative; z-index:1; }
+
+    .big{
+      font-size: clamp(26px, 5vw, 34px);
+      margin: 0 0 12px 0;
+    }
+    .message{
+      font-size: 16px;
+      line-height: 1.75;
+      margin: 0 0 18px 0;
+      opacity:.92;
+    }
+    .chip{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,61,127,.12);
+      border: 1px solid rgba(255,61,127,.22);
+      color: var(--accent);
+      font-weight:700;
+      font-size: 13px;
       margin-bottom: 10px;
-    }
-    .big-message .msg{
-      font-size: 1.05rem;
-      line-height: 1.7;
-      white-space: pre-line;
     }
 
     .footer{
       margin-top: 14px;
+      font-size: 12px;
+      opacity:.65;
       text-align:center;
-      font-size: 0.9rem;
-      opacity: 0.75;
-    }
-
-    .mini{
-      font-size: 0.9rem;
-      opacity: 0.8;
     }
   </style>
 </head>
@@ -174,96 +234,160 @@
   <div class="hearts" aria-hidden="true" id="hearts"></div>
 
   <div class="wrap">
-    <!-- Page 1 -->
-    <div class="card page active" id="page1">
-      <h1>Hey, Happy Birthday Mona สุดสวย 💖<br/>แฟนของคุณชื่ออะไร</h1>
-      <p class="sub">ใส่คำตอบลงไปเลย (มีคนตอบถูกแค่คนเดียว… 👀)</p>
+    <div class="card">
 
-      <div class="row">
-        <input id="answer" type="text" placeholder="พิมพ์ชื่อแฟน..." autocomplete="off" />
-        <button id="goBtn">ไปต่อ ➜</button>
-      </div>
+      <!-- Page 1 -->
+      <section class="page active" id="page1">
+        <h1 class="title">Hey, Happy Birthday Mona สุดสวย 🎂💖</h1>
+        <p class="subtitle">ก่อนจะไปต่อ ขอถามหน่อยนะ (ตอบผิดก็โดนแกล้งนิดนึง)</p>
 
-      <div class="hint">ใบ้ให้: 3 ตัวอักษร… และหล่อมาก (ตามที่เขาคิดเอง) 😌</div>
-      <div class="error" id="error">ตอบผิดน้าาา 😭 ลองใหม่อีกรอบ</div>
-      <div class="footer mini">Tip: พิมพ์แบบไหนก็ได้ เดี๋ยวระบบจัดให้</div>
-    </div>
+        <label for="nameInput" style="font-weight:700;">แฟนของคุณชื่ออะไร</label>
+        <div style="height:8px"></div>
+        <input id="nameInput" type="text" placeholder="พิมพ์คำตอบที่นี่..." autocomplete="off" />
 
-    <!-- Page 2 -->
-    <div class="card page" id="page2">
-      <div class="big-message">
-        <div class="title">สุขสันวันเกิดโมนา 🎂💞</div>
-        <div class="msg">รักเบ้บที่สุดเลยยยย
-อยู่กับเค้าไปนานๆ Hehe  ขอให้ชีวิต Elective และ ปี 5 เป็นไปได้อย่างราบรื่น
-รักเทอตลอดปัยย</div>
-      </div>
-      <div class="footer">จาก “ต้า” คนเดิม เพิ่มเติมคือรักมากขึ้นทุกวัน 🥺💗</div>
+        <div style="height:12px"></div>
+        <div class="row">
+          <button class="btn" id="btn1">ไปหน้าต่อไป ➜</button>
+        </div>
+        <div class="hint" id="hint1"></div>
+      </section>
+
+      <!-- Page 2 -->
+      <section class="page" id="page2">
+        <h1 class="title">คำถามสำคัญมาก 😤💗</h1>
+        <p class="subtitle">รักต้ามั้ย</p>
+
+        <div class="choices" id="choices">
+          <label class="choice">
+            <input type="radio" name="love" value="1" />
+            <span>1. ไม่รัก</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="love" value="2" />
+            <span>2. รัก</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="love" value="3" />
+            <span>3. รักมาก</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="love" value="4" />
+            <span>4. รักมากกกก</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="love" value="5" />
+            <span>5. รักมากกกกกกกกกกกกก</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="btn2">เฉลยแล้ว ไปต่อ ➜</button>
+          <button class="btn secondary" id="back1">ย้อนกลับ</button>
+        </div>
+        <div class="hint" id="hint2"></div>
+      </section>
+
+      <!-- Page 3 -->
+      <section class="page final" id="page3">
+        <div class="content">
+          <div class="chip">Happy Birthday 💞</div>
+          <h1 class="big">สุขสันวันเกิดโมนา 🎉💖</h1>
+          <p class="message">
+            รักเบ้บที่สุดเลยยยย อยู่กับเค้าไปนานๆ Hehe<br/>
+            ขอให้ชีวิต Elective และ ปี 5 เป็นไปได้อย่างราบรื่น<br/>
+            รักเทอตลอดปัยย 🥺💕
+          </p>
+
+          <div class="row" style="justify-content:space-between;">
+            <button class="btn secondary" id="back2">ย้อนกลับ</button>
+            <button class="btn" id="replay">ดูอีกรอบ ♡</button>
+          </div>
+
+          <div class="footer">Made with love (and mild chaos) by ต้า 💘</div>
+        </div>
+      </section>
+
     </div>
   </div>
 
   <script>
-    // Generate floating hearts
-    const heartsWrap = document.getElementById('hearts');
-    const HEART_COUNT = 28;
-
-    function rand(min, max){ return Math.random() * (max - min) + min; }
-
-    for(let i=0;i<HEART_COUNT;i++){
-      const h = document.createElement('div');
-      h.className = 'heart';
-      const size = rand(10, 26);
-      h.style.width = size + 'px';
-      h.style.height = size + 'px';
-      h.style.left = rand(0, 100) + 'vw';
-      h.style.animationDuration = rand(6, 14) + 's';
-      h.style.animationDelay = rand(0, 6) + 's';
-      h.style.background = `rgba(255, 77, 136, ${rand(0.12, 0.32)})`;
-      heartsWrap.appendChild(h);
+    // Simple page switching
+    const pages = ["page1", "page2", "page3"].map(id => document.getElementById(id));
+    function showPage(n){
+      pages.forEach((p,i)=>p.classList.toggle("active", i===n));
+      window.scrollTo({top:0, behavior:"smooth"});
     }
 
-    // Page logic
-    const answerEl = document.getElementById('answer');
-    const goBtn = document.getElementById('goBtn');
-    const errorEl = document.getElementById('error');
-    const page1 = document.getElementById('page1');
-    const page2 = document.getElementById('page2');
+    // Hearts generator (background)
+    const hearts = document.getElementById("hearts");
+    const heartCount = 26;
+    for(let i=0;i<heartCount;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random()*100;
+      const delay = Math.random()*6;
+      const dur = 6 + Math.random()*8;
+      const sizeScale = 0.7 + Math.random()*1.6;
+      const opacity = 0.18 + Math.random()*0.35;
 
-    function normalize(s){
-      return (s || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g,'');
+      h.style.left = left + "vw";
+      h.style.animationDuration = dur + "s";
+      h.style.animationDelay = (-delay) + "s";
+      h.style.setProperty("--s", sizeScale.toFixed(2));
+      h.style.background = `rgba(255, 61, 127, ${opacity.toFixed(2)})`;
+
+      hearts.appendChild(h);
     }
 
-    function tryGo(){
-      const ans = normalize(answerEl.value);
-      const correct = normalize("ต้า"); // required answer
-
-      if(ans === correct){
-        errorEl.style.display = 'none';
-        page1.classList.remove('active');
-        page2.classList.add('active');
-        // tiny confetti-ish vibe: spawn extra hearts once unlocked
-        for(let i=0;i<10;i++){
-          const h = document.createElement('div');
-          h.className = 'heart';
-          const size = rand(12, 22);
-          h.style.width = size + 'px';
-          h.style.height = size + 'px';
-          h.style.left = rand(0, 100) + 'vw';
-          h.style.animationDuration = rand(5, 10) + 's';
-          h.style.animationDelay = rand(0, 1) + 's';
-          h.style.background = `rgba(255, 77, 136, ${rand(0.18, 0.38)})`;
-          heartsWrap.appendChild(h);
-        }
+    // Page 1 validation
+    const nameInput = document.getElementById("nameInput");
+    const hint1 = document.getElementById("hint1");
+    document.getElementById("btn1").addEventListener("click", ()=>{
+      const ans = (nameInput.value || "").trim();
+      if(ans === "ต้า"){
+        hint1.className = "hint ok";
+        hint1.textContent = "ถูกต้องงง 💖 ไปต่อเลย";
+        setTimeout(()=>showPage(1), 350);
       }else{
-        errorEl.style.display = 'block';
+        hint1.className = "hint err";
+        hint1.textContent = "ไม่ใช่ 😌 ลองใหม่อีกที";
+        nameInput.focus();
       }
-    }
+    });
+    nameInput.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter") document.getElementById("btn1").click();
+    });
 
-    goBtn.addEventListener('click', tryGo);
-    answerEl.addEventListener('keydown', (e)=>{
-      if(e.key === 'Enter') tryGo();
+    // Page 2 validation
+    const hint2 = document.getElementById("hint2");
+    document.getElementById("btn2").addEventListener("click", ()=>{
+      const picked = document.querySelector('input[name="love"]:checked');
+      if(!picked){
+        hint2.className = "hint err";
+        hint2.textContent = "เลือกก่อนน้าา 😤";
+        return;
+      }
+      if(picked.value === "5"){
+        hint2.className = "hint ok";
+        hint2.textContent = "ถูกต้อง! ระดับนี้ถึงจะผ่าน 😌💗";
+        setTimeout(()=>showPage(2), 350);
+      }else{
+        hint2.className = "hint err";
+        hint2.textContent = "ยังไม่สุด 😭 ลองเลือกให้ 'สุด' กว่านี้";
+      }
+    });
+
+    // Back buttons & replay
+    document.getElementById("back1").addEventListener("click", ()=>showPage(0));
+    document.getElementById("back2").addEventListener("click", ()=>showPage(1));
+    document.getElementById("replay").addEventListener("click", ()=>{
+      // reset
+      nameInput.value = "";
+      hint1.textContent = "";
+      hint2.textContent = "";
+      const picked = document.querySelector('input[name="love"]:checked');
+      if(picked) picked.checked = false;
+      showPage(0);
     });
   </script>
 </body>
