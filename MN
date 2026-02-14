@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Mona 💖</title>
+  <style>
+    :root{
+      --bg1:#ffdde8;
+      --bg2:#ffd1f2;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff4d88;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+      overflow:hidden;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+    }
+
+    /* floating hearts background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-60px;
+      width:18px;
+      height:18px;
+      transform: rotate(45deg);
+      background: rgba(255, 77, 136, 0.25);
+      animation: floatUp linear infinite;
+      filter: blur(0.2px);
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background: inherit;
+    }
+    .heart::before{ left:-9px; top:0; }
+    .heart::after{ left:0; top:-9px; }
+
+    @keyframes floatUp{
+      from { transform: translateY(0) rotate(45deg); opacity: 0.0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+
+    .wrap{
+      width:min(520px, 92vw);
+      padding:18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    h1{
+      margin: 0 0 10px 0;
+      font-size: 1.35rem;
+      line-height: 1.35;
+    }
+
+    .sub{
+      margin: 0 0 14px 0;
+      opacity: 0.85;
+      font-size: 0.98rem;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      margin-top: 12px;
+    }
+
+    input{
+      flex:1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.12);
+      outline:none;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.85);
+    }
+    input:focus{
+      border-color: rgba(255,77,136,0.7);
+      box-shadow: 0 0 0 4px rgba(255,77,136,0.16);
+    }
+
+    button{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color:white;
+      font-weight: 700;
+      cursor:pointer;
+      font-size: 1rem;
+      box-shadow: 0 10px 22px rgba(255,77,136,0.25);
+      transition: transform .08s ease;
+      white-space:nowrap;
+    }
+    button:active{ transform: scale(0.98); }
+
+    .hint{
+      margin-top: 10px;
+      font-size: 0.92rem;
+      opacity: 0.85;
+    }
+
+    .error{
+      margin-top: 10px;
+      color:#b00020;
+      font-weight:600;
+      display:none;
+    }
+
+    .page{ display:none; }
+    .page.active{ display:block; }
+
+    .big-message{
+      text-align:center;
+      padding: 10px 8px;
+    }
+    .big-message .title{
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .big-message .msg{
+      font-size: 1.05rem;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .footer{
+      margin-top: 14px;
+      text-align:center;
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    .mini{
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <div class="wrap">
+    <!-- Page 1 -->
+    <div class="card page active" id="page1">
+      <h1>Hey, Happy Birthday Mona สุดสวย 💖<br/>แฟนของคุณชื่ออะไร</h1>
+      <p class="sub">ใส่คำตอบลงไปเลย (มีคนตอบถูกแค่คนเดียว… 👀)</p>
+
+      <div class="row">
+        <input id="answer" type="text" placeholder="พิมพ์ชื่อแฟน..." autocomplete="off" />
+        <button id="goBtn">ไปต่อ ➜</button>
+      </div>
+
+      <div class="hint">ใบ้ให้: 3 ตัวอักษร… และหล่อมาก (ตามที่เขาคิดเอง) 😌</div>
+      <div class="error" id="error">ตอบผิดน้าาา 😭 ลองใหม่อีกรอบ</div>
+      <div class="footer mini">Tip: พิมพ์แบบไหนก็ได้ เดี๋ยวระบบจัดให้</div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="card page" id="page2">
+      <div class="big-message">
+        <div class="title">สุขสันวันเกิดโมนา 🎂💞</div>
+        <div class="msg">รักเบ้บที่สุดเลยยยย
+อยู่กับเค้าไปนานๆ Hehe  ขอให้ชีวิต Elective และ ปี 5 เป็นไปได้อย่างราบรื่น
+รักเทอตลอดปัยย</div>
+      </div>
+      <div class="footer">จาก “ต้า” คนเดิม เพิ่มเติมคือรักมากขึ้นทุกวัน 🥺💗</div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating hearts
+    const heartsWrap = document.getElementById('hearts');
+    const HEART_COUNT = 28;
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    for(let i=0;i<HEART_COUNT;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = rand(10, 26);
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.left = rand(0, 100) + 'vw';
+      h.style.animationDuration = rand(6, 14) + 's';
+      h.style.animationDelay = rand(0, 6) + 's';
+      h.style.background = `rgba(255, 77, 136, ${rand(0.12, 0.32)})`;
+      heartsWrap.appendChild(h);
+    }
+
+    // Page logic
+    const answerEl = document.getElementById('answer');
+    const goBtn = document.getElementById('goBtn');
+    const errorEl = document.getElementById('error');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+
+    function normalize(s){
+      return (s || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g,'');
+    }
+
+    function tryGo(){
+      const ans = normalize(answerEl.value);
+      const correct = normalize("ต้า"); // required answer
+
+      if(ans === correct){
+        errorEl.style.display = 'none';
+        page1.classList.remove('active');
+        page2.classList.add('active');
+        // tiny confetti-ish vibe: spawn extra hearts once unlocked
+        for(let i=0;i<10;i++){
+          const h = document.createElement('div');
+          h.className = 'heart';
+          const size = rand(12, 22);
+          h.style.width = size + 'px';
+          h.style.height = size + 'px';
+          h.style.left = rand(0, 100) + 'vw';
+          h.style.animationDuration = rand(5, 10) + 's';
+          h.style.animationDelay = rand(0, 1) + 's';
+          h.style.background = `rgba(255, 77, 136, ${rand(0.18, 0.38)})`;
+          heartsWrap.appendChild(h);
+        }
+      }else{
+        errorEl.style.display = 'block';
+      }
+    }
+
+    goBtn.addEventListener('click', tryGo);
+    answerEl.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') tryGo();
+    });
+  </script>
+</body>
+</html>
